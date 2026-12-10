@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Loan_Id__c</fullName>
+    <label>Loan ID</label>
+    <type>Text</type>
+    <length>10</length>
+    <externalId>true</externalId>
+    <unique>true</unique>
+    <caseSensitive>false</caseSensitive>
+    <required>true</required>
+    <description>Loan key in the core system.</description>
+</CustomField>

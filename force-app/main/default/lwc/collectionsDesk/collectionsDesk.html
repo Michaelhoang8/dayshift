@@ -1,0 +1,92 @@
+<template>
+    <article class="desk">
+        <header class="masthead">
+            <div>
+                <h1>Collections desk</h1>
+                <p class="asof" lwc:if={asOfLabel}>From the overnight extract of {asOfLabel}</p>
+            </div>
+            <p class="total" lwc:if={summary}>
+                <span class="figure">{totalLoans}</span><span>&nbsp;late loans, </span><span class="figure">{totalPastDue}</span><span>&nbsp;past due</span>
+            </p>
+        </header>
+
+        <section class="spread" aria-label="Late loans by how late they are">
+            <div class="segments">
+                <template for:each={segments} for:item="s">
+                    <button key={s.code} class={s.className} style={s.style} data-code={s.code}
+                        aria-pressed={s.pressed} aria-label={s.ariaLabel} onclick={handleSegment}>
+                        <span class="seg-count">{s.count}</span>
+                        <span class="seg-label">{s.label}</span>
+                        <span class="seg-money">{s.pastDue}</span>
+                    </button>
+                </template>
+            </div>
+            <ul class="promises" lwc:if={summary}>
+                <template for:each={promiseLine} for:item="p">
+                    <li key={p.key}><span class="figure">{p.value}</span> {p.text}</li>
+                </template>
+            </ul>
+        </section>
+
+        <div class="toolbar">
+            <p class="filter-note">{filterNote}</p>
+            <div class="tools">
+                <lightning-combobox class="product" label="Product" variant="label-inline" value={product}
+                    options={productOptions} onchange={handleProduct}></lightning-combobox>
+                <lightning-button lwc:if={showClear} variant="base" label="Clear" onclick={clearFilters}></lightning-button>
+            </div>
+        </div>
+
+        <div class="scale" aria-hidden="true">
+            <span class="scale-spacer"></span>
+            <span class="scale-ruler">
+                <span style="left:0%">due</span><span style="left:25%">30</span><span style="left:50%">60</span><span style="left:75%">90</span><span class="wo" style="left:100%">120 written off</span>
+            </span>
+            <span class="scale-tail"></span>
+        </div>
+
+        <p class="error" lwc:if={error} role="alert">{error}</p>
+
+        <ol class="queue" lwc:if={hasRows}>
+            <template for:each={rows} for:item="r">
+                <li key={r.id} class={r.rowClass}>
+                    <div class="line">
+                        <span class="priority" title="Queue priority, 0 to 100">{r.priority}</span>
+                        <div class="who">
+                            <a href="#" class="member" data-id={r.id} onclick={openLoan}>{r.member}</a>
+                            <span class="meta">{r.loanNumber} <span class="sep" aria-hidden="true">/</span> {r.product} <span class="sep" aria-hidden="true">/</span> balance {r.balance}</span>
+                        </div>
+                        <div class="ruler" role="img" aria-label={r.dpdLabel}>
+                            <span class="track"></span>
+                            <span class="tick t30"></span><span class="tick t60"></span><span class="tick t90"></span>
+                            <span class={r.markerClass} style={r.markerStyle}>
+                                <span class="marker-label">{r.dpdLabel}</span>
+                            </span>
+                        </div>
+                        <div class="owed">
+                            <span class="past-due">{r.pastDue}</span>
+                            <span class="meta">{r.daysLeft} days to write-off</span>
+                        </div>
+                        <lightning-button class="toggle" label={r.toggleLabel} data-id={r.id} onclick={toggleRow}></lightning-button>
+                    </div>
+                    <div class="detail">
+                        <span>{r.lastPaid}</span>
+                        <span lwc:if={r.nextDue}>{r.nextDue}</span>
+                        <span lwc:if={r.promise} class={r.promise.className}>{r.promise.text}</span>
+                    </div>
+                    <div class="form" lwc:if={r.open}>
+                        <lightning-input type="number" label="Amount promised" formatter="currency" step="0.01" min="1"
+                            required data-form={r.id} data-field="promiseAmount" onchange={handleField}></lightning-input>
+                        <lightning-input type="date" label="Will pay by" min={minPromiseDate} required
+                            data-form={r.id} data-field="promiseDate" onchange={handleField}></lightning-input>
+                        <lightning-textarea class="notes" label="What the member said" max-length="4000"
+                            data-form={r.id} data-field="promiseNotes" onchange={handleField}></lightning-textarea>
+                        <lightning-button variant="brand" label="Log promise" data-id={r.id} disabled={saving}
+                            onclick={savePromise}></lightning-button>
+                    </div>
+                </li>
+            </template>
+        </ol>
+        <p class="empty" lwc:else>{emptyMessage}</p>
+    </article>
+</template>

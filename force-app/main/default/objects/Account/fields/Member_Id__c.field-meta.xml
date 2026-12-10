@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Member_Id__c</fullName>
+    <label>Member ID</label>
+    <type>Text</type>
+    <length>8</length>
+    <externalId>true</externalId>
+    <unique>true</unique>
+    <caseSensitive>false</caseSensitive>
+    <required>false</required>
+    <description>Member number in the core banking system (nightshift).</description>
+</CustomField>

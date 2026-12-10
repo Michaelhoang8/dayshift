@@ -1,0 +1,17 @@
+{
+  "name": "dayshift",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Collections desk for the nightshift loan batch",
+  "scripts": {
+    "test": "sfdx-lwc-jest",
+    "test:coverage": "sfdx-lwc-jest --coverage",
+    "prettier": "prettier --write \"force-app/**/*.{cls,trigger,js,html,css,xml}\""
+  },
+  "devDependencies": {
+    "@salesforce/sfdx-lwc-jest": "^7.0.0",
+    "prettier": "^3.3.0",
+    "prettier-plugin-apex": "^2.1.0",
+    "@prettier/plugin-xml": "^3.4.0"
+  }
+}

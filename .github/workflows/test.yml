@@ -1,0 +1,27 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lwc:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Lightning Web Component tests
+        run: npm test
+      - name: Metadata is well-formed XML
+        run: |
+          python3 - <<'PY'
+          import pathlib, xml.dom.minidom
+          files = list(pathlib.Path("force-app").rglob("*-meta.xml"))
+          for f in files:
+              xml.dom.minidom.parse(str(f))
+          print(f"{len(files)} metadata files parse")
+          PY
