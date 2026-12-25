@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who do you call first?</title>
+<meta name="description" content="Twelve people are behind on their card and you've time for five calls. Pick, then find out who missed the next payment too. All of them are real.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23cdd38a'/%3E%3Cpath d='M4 11c6-6 18-6 24 0l-3 5-5-2v-3h-8v3l-5 2zM8 26c0-8 4-10 8-10s8 2 8 10z' fill='%23dc5320'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Capra;src:url(data:font/woff2;base64,@@FAT@@) format("woff2")}
+@font-face{font-family:Pop;src:url(data:font/woff2;base64,@@TEXT@@) format("woff2");font-weight:500}
+@font-face{font-family:Pop;src:url(data:font/woff2;base64,@@BOLD@@) format("woff2");font-weight:700}
+:root{--olive:#cdd38a;--deep:#5c6620;--brown:#3e1f10;--orange:#dc5320;--must:#eba925;--pale:#fbf3d6;--rust:#a93512}
+*{box-sizing:border-box}
+body{margin:0;background:var(--olive);color:var(--brown);font:500 18px/1.55 Pop,sans-serif}
+h1,h2,h3{font-family:Capra,serif;font-weight:400;line-height:1.06;margin:0}
+h2{font-size:clamp(31px,4.3vw,52px);margin-bottom:.35em}
+p{margin:0 0 .8em;max-width:62ch}
+a{color:var(--rust);font-weight:700}
+:focus-visible{outline:4px solid var(--brown);outline-offset:3px}
+.wide{max-width:1140px;margin:0 auto;padding:0 28px}
+header{position:relative;background:var(--brown);color:var(--pale);overflow:hidden}
+.paper{position:absolute;inset:0;width:100%;height:100%}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:center;padding-top:44px;padding-bottom:44px}
+.hero>div{background:var(--brown);border-radius:46px;padding:40px 44px 34px}
+h1{font-size:clamp(52px,7.6vw,100px);color:var(--must)}
+.lede{font-size:clamp(19px,2vw,23px);margin:20px 0 0}
+#phone{width:100%;max-width:430px;margin:0 auto;display:block}
+#dial{transform-box:fill-box;transform-origin:center;transition:transform .9s cubic-bezier(.3,.1,.3,1)}
+#hand{transition:transform .25s}
+.ring #hand{animation:shake .16s linear 6}
+@keyframes shake{25%{transform:translate(-4px,-5px) rotate(-2deg)}75%{transform:translate(4px,-3px) rotate(2deg)}}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:22px 0}
+.card{text-align:left;font:inherit;color:inherit;background:var(--pale);border:0;border-radius:18px;padding:0 0 14px;cursor:pointer;display:flex;flex-direction:column;position:relative;overflow:hidden;box-shadow:0 5px 0 #8f9750;line-height:1.3}
+.card .tab{display:flex;justify-content:space-between;background:var(--must);padding:8px 16px 7px;font-weight:700}
+.card .b{padding:10px 16px 0;display:block}
+.card strong{font:400 30px/1.15 Capra;display:block}
+.card:hover{transform:translateY(-2px)}
+.card[aria-pressed=true]{box-shadow:0 0 0 5px var(--orange),0 8px 0 5px #8f9750}
+.card[aria-pressed=true] .tab{background:var(--orange);color:#fff}
+.card:disabled{cursor:default;transform:none}
+
+.card .tab{align-self:stretch}
+.stamp{position:absolute;right:8px;top:5px;font:400 21px/1 Capra;padding:7px 12px 8px;border-radius:10px;transform:rotate(-4deg);color:#fff}
+.stamp.no{background:var(--rust)}.stamp.yes{background:var(--deep)}
+.row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.go{font:400 25px/1 Capra;border:0;border-radius:40px;background:var(--orange);color:#fff;padding:18px 34px 20px;cursor:pointer;box-shadow:0 6px 0 var(--rust)}
+.go:active{transform:translateY(5px);box-shadow:0 1px 0 var(--rust)}
+.go:disabled{background:#8d9446;box-shadow:0 6px 0 #6c7331;color:#eef0cf;cursor:default}
+.tally{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.tally div{background:var(--brown);color:var(--pale);border-radius:18px;padding:16px 18px 13px;line-height:1.3}
+.tally .you{background:var(--orange);color:#fff}
+.tally b{font:400 33px/1.15 Capra;display:block;margin:2px 0}
+section{padding-top:72px}
+input[type=range]{width:100%;height:42px;accent-color:var(--orange);margin:0}
+label{font-weight:700}
+.race{background:var(--pale);border-radius:30px;padding:26px 32px 24px;margin-top:20px}
+.lane{display:grid;grid-template-columns:minmax(0,14rem) minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center;padding:9px 0;font-weight:700;line-height:1.2}
+.lane.head{color:var(--rust);align-items:end}
+.track{height:42px;border-radius:21px;background:#e6dcb0;position:relative;overflow:hidden}
+.track i{position:absolute;inset:0 auto 0 0;background:var(--c);border-radius:21px}
+.track b{position:absolute;left:16px;top:0;line-height:43px;color:#fff;font-size:19px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+.three div{background:var(--pale);border-radius:26px;padding:22px 26px 10px}
+.three b{font:400 56px/1.1 Capra;color:var(--orange);display:block}
+footer{background:var(--brown);color:#f2e6c4;margin-top:84px;padding:44px 0 48px;font-size:17px}footer h2{color:var(--must);font-size:30px}footer a{color:var(--must)}footer p{max-width:84ch}
+@media(max-width:820px){.wide{padding:0 14px}.hero{grid-template-columns:minmax(0,1fr);padding-top:14px}.hero>div{border-radius:30px;padding:26px 22px}#phone{max-width:270px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card .tab,.card .b{padding-left:12px;padding-right:10px}.card strong{font-size:25px}.stamp{font-size:15px;padding:6px 8px 7px;top:auto;bottom:8px}.card .b{padding-bottom:26px}.tally,.three{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:minmax(0,1fr)}.race{padding:18px 16px}.lane{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px}.lane>span:first-child{grid-column:1/-1}.lane.head>span:first-child{display:none}section{padding-top:54px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <svg class="paper" aria-hidden="true"><defs><pattern id="w" width="150" height="150" patternUnits="userSpaceOnUse">
+    <rect width="150" height="150" fill="#5a2c14"/><g id="c"><circle cx="75" cy="75" r="72" fill="#dc5320"/><circle cx="75" cy="75" r="55" fill="#eba925"/><circle cx="75" cy="75" r="38" fill="#8d9446"/><circle cx="75" cy="75" r="20" fill="#5a2c14"/></g>
+    <g fill="#eba925"><circle r="26"/><circle cx="150" r="26"/><circle cy="150" r="26"/><circle cx="150" cy="150" r="26"/></g><g fill="#dc5320"><circle r="12"/><circle cx="150" r="12"/><circle cy="150" r="12"/><circle cx="150" cy="150" r="12"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#w)"/></svg>
+  <div class="wide hero"><div><h1>Who do you call first?</h1><p class="lede">Twelve people are behind on their credit card. You've time for five calls today. Pick who to ring, then find out who missed the next payment too. All twelve are real.</p></div>
+  <svg id="phone" viewBox="0 0 430 330" aria-hidden="true">
+    <path d="M70 318c-34 0-44-22-36-46l44-118c8-22 24-34 50-34h174c26 0 42 12 50 34l44 118c8 24-2 46-36 46z" fill="#dc5320" stroke="#3e1f10" stroke-width="9"/><path d="M128 120l10-34h26v34zM302 120l-10-34h-26v34z" fill="#a93512" stroke="#3e1f10" stroke-width="8"/>
+    <g id="hand"><path d="M34 98C44 26 386 26 396 98c3 24-10 34-32 34h-38c-20 0-26-10-26-26 0-12-8-16-20-16H150c-12 0-20 4-20 16 0 16-6 26-26 26H66c-22 0-35-10-32-34z" fill="#eba925" stroke="#3e1f10" stroke-width="9"/></g>
+    <circle cx="215" cy="212" r="84" fill="#fbf3d6" stroke="#3e1f10" stroke-width="8"/><g id="dial"><circle cx="215" cy="212" r="72" fill="#8d9446"/><g fill="#fbf3d6" stroke="#3e1f10" stroke-width="5" id="holes"></g><circle cx="215" cy="212" r="27" fill="#fbf3d6" stroke="#3e1f10" stroke-width="6"/></g></svg></div>
+</header>
+<main class="wide">
+  <section style="padding-top:52px">
+    <h2 id="ask">Pick five</h2>
+    <p>All you know is what they owe and how far behind they are. That's most of what the team knows too.</p>
+    <div class="cards" id="cards"></div>
+    <div class="row"><button class="go" id="go" disabled>Ring them</button><span id="left" aria-live="polite" style="font-weight:700"></span></div>
+    <div class="tally" id="tally" aria-live="polite"></div>
+  </section>
+  <section>
+    <h2>Now do it for all @@COUNT@@ of them</h2>
+    <p>That's everyone who was behind and owed money. @@MISSED@@ missed the next payment as well. Drag to say how many calls the team can make, and see which way of ordering the list reaches the most of them.</p>
+    <label for="n">Calls you can make: <span id="nSays"></span></label><input type="range" id="n" min="100" max="5000" step="100" value="1000">
+    <div class="race" id="race"></div>
+    <p style="margin-top:22px">With a thousand calls, the app's score reaches the most people who weren't going to pay: @@APPWHO@@, against about @@LUCK@@ by luck. It also covers @@APPSHARE@@% of the money, twice what you'd get by calling whoever's been behind the longest. If the money is all you care about, multiply months by the bill: @@BOTHSHARE@@%, but @@BOTHWHO@@ people.</p>
+  </section>
+  <section>
+    <h2>The second month is when it turns</h2>
+    <div class="three"><div><b>@@ONE@@%</b><p>of people one month behind missed the next payment too.</p></div><div><b>@@TWO@@%</b><p>of people two months behind did.</p></div><div><b>@@THREE@@%</b><p>of people three months behind did. The big jump comes before that.</p></div></div>
+  </section>
+</main>
+<footer><div class="wide">
+  <h2>Good to know</h2>
+  <p>This shows who didn't pay. It can't show who a phone call would have helped, because nobody wrote down who got one. The people least likely to pay aren't always the ones a call can help, and some of them need a payment plan, not a reminder.</p>
+  <p>The app's score was written for loans and counts days. Here a month behind counts as 30 days, and it gets no lift for cars or houses. The bill is everything owed on the card, not only the late part. Amounts were in Taiwan dollars and are turned into US dollars at 33 to one.</p>
+  <p>The people were customers of a bank in Taiwan in 2005. The set also has their sex, age, schooling and marriage. None of that is used here, and it shouldn't decide who gets a call.</p>
+  <p>Data: I-Cheng Yeh, <a href="https://doi.org/10.24432/C55S3H">Default of Credit Card Clients</a>, UCI Machine Learning Repository, CC BY 4.0. The app: <a href="https://github.com/Michaelhoang8/dayshift">Dayshift</a>.</p>
+</div></footer>
+<script>
+const CSV = @@PEOPLE@@;
+@@CODE@@
+</script>
+</body>
+</html>

@@ -16,6 +16,11 @@ jobs:
       - run: npm ci
       - name: Lightning Web Component tests
         run: npm test
+      - name: "Who do you call first: the sums, and played in a browser"
+        run: |
+          node --test calls/calls.test.mjs
+          pip install playwright && playwright install --with-deps chromium
+          python calls/browser_check.py docs/who-first.html
       - name: Metadata is well-formed XML
         run: |
           python3 - <<'PY'

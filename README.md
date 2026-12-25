@@ -1,12 +1,8 @@
 # Dayshift
 
-**The day team's side of a bank's overnight batch. Each night,
-[nightshift](https://github.com/Michaelhoang8/nightshift) works out which
-loans have fallen behind. In the morning Dayshift, a Salesforce app, puts
-them in front of the collections team worst first, and keeps track of what
-each member promised to pay.**
-
 ![Working the collections queue in Salesforce](docs/media/demo.webp)
+
+**When people fall behind on a loan, somebody has to phone them. This is the screen that team works from in the morning: who's behind, worst first, and what each of them promised to pay.** It's a Salesforce app. The list comes from [nightshift](https://github.com/Michaelhoang8/nightshift), the overnight bank run that works out who is late.
 
 Every late loan sits on a **120-day ruler**. It runs from the day a payment
 was missed to the day the loan is written off, and the marker warms from
@@ -17,6 +13,26 @@ the queue, and they open the loan for its full history.
 | | |
 |---|---|
 | ![The collections desk](docs/media/desk.png) | ![Logging a promise to pay](docs/media/promise-form.png) |
+
+## Who do you call first?
+
+![A 1970s telephone. Twelve people who are behind on their card, five calls to make, and then who missed the next payment](docs/media/who-first.webp)
+
+**Try it:** download [`docs/who-first.html`](docs/who-first.html) and open it. It's one file and works offline.
+
+The app gives every loan a score and puts the highest first. Is that a good order? I checked it on 5,127 real people who were behind on a credit card, where we know who missed the next payment. With a thousand calls to make:
+
+| Order the list by | People reached who missed the next payment | Share of the money they owed |
+|---|---:|---:|
+| **The app's score** | **695** | 49% |
+| Longest behind first | 675 | 23% |
+| Months behind × bill | 645 | **59%** |
+| Biggest bill first | 583 | 58% |
+| Luck | about 579 | |
+
+So the score does what it was made for. It reaches the most people who won't pay, and twice the money you'd get by calling whoever's been behind the longest. A team that only cared about the money should multiply instead. What this can't show is who a phone call would have *helped*, because nobody recorded who got one.
+
+The people are from [a bank in Taiwan in 2005](https://doi.org/10.24432/C55S3H) (I-Cheng Yeh, CC BY 4.0). Their sex, age, schooling and marriage are in the original and were left out. The sums are in [`calls/`](calls).
 
 ## How it fits together
 
@@ -66,6 +82,8 @@ $ npm test
 Tests:       8 passed, 8 total
 ```
 
+`node --test calls/calls.test.mjs` checks the scoring page (5 tests), and CI also plays it in a browser at computer and phone size.
+
 | | |
 |---|---|
 | `force-app/main/default/objects/` | `Loan__c`, `Promise__c` (master-detail to the loan), and a member number on Account |
@@ -73,6 +91,7 @@ Tests:       8 passed, 8 total
 | `force-app/main/default/lwc/collectionsDesk/` | The desk, with its Jest tests |
 | `force-app/main/default/flows/` | The default pay-by date |
 | `force-app/main/default/permissionsets/` | **Dayshift Collector**: reads loans and logs promises; loan figures are read-only. **Dayshift Extract Feed**: for the integration user that posts the extract. |
+| `calls/` | Who do you call first: the people, the four orders and their tests |
 | `scripts/` | Posting extracts, seeding demo promises, scheduling the batch |
 
 ## Set it up in your own org
@@ -88,7 +107,7 @@ sf apex run --file scripts/apex/schedule.apex --target-org dayshift
 
 ## Honest scope
 
-- The members, loans and promises are fictional.
+- The members, loans and promises in the app are fictional. Only the people in “Who do you call first?” are real.
 - The loans come from nightshift's generated month. The promises to pay were
   seeded by `scripts/apex/seed_promises.apex`, standing in for a team's
   first week on the desk. The broken ones were then marked by the real
@@ -100,5 +119,5 @@ sf apex run --file scripts/apex/schedule.apex --target-org dayshift
   permission set.
 - CI runs the Jest tests. The Apex tests need an org, so they were run
   against the developer org, not in CI.
-- The app is a portfolio piece, not a collections system. It has no
+- It isn't a full collections system. It has no
   dialler, letters, regulatory contact limits or hardship workflow.
